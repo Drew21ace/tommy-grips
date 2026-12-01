@@ -279,8 +279,7 @@ function homePage() {
         '@type': 'Offer',
         price: (product.priceCents / 100).toFixed(2),
         priceCurrency: SHOP.currency.toUpperCase(),
-        availability:
-          SHOP.status === 'preorder' ? 'https://schema.org/PreOrder' : 'https://schema.org/InStock',
+        availability: 'https://schema.org/InStock',
       },
     },
   ];
@@ -368,7 +367,7 @@ function shopPage() {
 function productPage(product) {
   const photoColors = product.colors.filter((color) => color.image);
   const defaultColor = getColor(product, 'red') || photoColors[0];
-  const statusWord = SHOP.status === 'preorder' ? 'Preorder' : 'In stock';
+  const statusWord = 'In stock';
   const shippingLine = `Free shipping to ${SHOP.shipCountries.join('/')} addresses.`;
 
   const thumbs = photoColors
@@ -427,7 +426,7 @@ function productPage(product) {
 
     <form class="buy-box" id="buy-box">
       <h1>${escapeHtml(product.name)}</h1>
-      <p class="buy-status">${statusWord}. ${escapeHtml(SHOP.shipNote)}.</p>
+      <p class="buy-status">${statusWord}.</p>
       <p class="buy-status">${shippingLine}</p>
       <p class="buy-price">
         <span class="price money" id="buy-price">${formatMoney(product.priceCents)}</span>
@@ -621,8 +620,7 @@ updateAddButtonState();
         '@type': 'Offer',
         price: (unitPriceCents(product, color.id) / 100).toFixed(2),
         priceCurrency: SHOP.currency.toUpperCase(),
-        availability:
-          SHOP.status === 'preorder' ? 'https://schema.org/PreOrder' : 'https://schema.org/InStock',
+        availability: 'https://schema.org/InStock',
       })),
   };
 
@@ -662,12 +660,13 @@ function cartPage() {
 
 function shippingPage() {
   const facts = [
-    'Free shipping on every order.',
+    'Free shipping on every order. Shipping is built into the price.',
     'We ship to US addresses.',
-    'The current order confirmation says orders ship within 2 weeks.',
+    'Shipping labels go through Pirate Ship.',
   ];
   const factList = facts.map((fact) => `<li>${escapeHtml(fact)}</li>`).join('\n');
 
+  // TODO(Drew): carrier and timeline
   const main = `
 <section class="page-simple">
   <div class="wrap">
@@ -676,7 +675,7 @@ function shippingPage() {
       ${factList}
     </ul>
     <div class="ph">
-      <p>Full shipping policy coming soon: carrier, processing time, tracking, and lost-package help.</p>
+      <p>Carrier and delivery timeline coming soon.</p>
     </div>
   </div>
 </section>`;
@@ -691,12 +690,16 @@ function shippingPage() {
 }
 
 function returnsPage() {
+  // DRAFT pending Drew's approval (Dec 1, 2026)
   const main = `
 <section class="page-simple">
   <div class="wrap">
     <h1>Returns and exchanges</h1>
     <div class="ph">
-      <p>Returns and exchanges policy coming soon.</p>
+      <p>Draft policy, pending approval.</p>
+      <p>Unused grips in the original package can be returned within 30 days.</p>
+      <p>Exchanges are available for a different size or color.</p>
+      <p>Grips that have been used cannot be returned.</p>
     </div>
     <p>Questions about an order? Message us on <a href="${escapeHtml(SHOP.instagram)}">Instagram</a>.</p>
   </div>
@@ -735,14 +738,11 @@ function contactPage() {
 }
 
 function successPage() {
-  const shipLine = SHOP.shipNote ? `<p>${escapeHtml(SHOP.shipNote)}.</p>` : '';
-
   const main = `
 <section class="page-simple">
   <div class="wrap">
     <h1>Order confirmed</h1>
     <p>Welcome to the gang.</p>
-    ${shipLine}
     <p>Check your email for a receipt.</p>
     <div class="hero-actions">
       <a class="btn btn-primary" href="${escapeHtml(SHOP.instagram)}">Follow @tommy.grips</a>

@@ -55,7 +55,7 @@ export default async function handler(req, res) {
             MMERGE8: quantity,
             MMERGE9: total,
           },
-          tags: ['preorder', 'website'],
+          tags: ['website'],
         }),
       }
     );
@@ -63,7 +63,7 @@ export default async function handler(req, res) {
     const data = await response.json();
 
     if (response.ok) {
-      return res.status(200).json({ success: true, message: 'Preorder received!' });
+      return res.status(200).json({ success: true, message: 'Signup received.' });
     }
 
     console.error('Mailchimp error:', data);
@@ -71,6 +71,6 @@ export default async function handler(req, res) {
 
   } catch (err) {
     console.error('Server error:', err);
-    return res.status(500).json({ error: 'Server error — please try again' });
+    return res.status(500).json({ error: 'Server error, please try again' });
   }
 }

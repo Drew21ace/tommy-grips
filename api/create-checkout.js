@@ -61,18 +61,9 @@ export default async function handler(req, res) {
     .map(({ product, size, color, qty }) => `${product.id}:${size.id}:${color.id}:${qty}`)
     .join('|');
 
-  const shipping_options = SHOP.freeShipping
-    ? [
-        {
-          shipping_rate_data: {
-            type: 'fixed_amount',
-            fixed_amount: { amount: 0, currency: SHOP.currency },
-            display_name: 'Free shipping',
-          },
-        },
-      ]
-    : undefined;
-
+  // Stripe Checkout does not require a shipping rate to collect an address; with no
+  // shipping_options it shows no shipping line, while a $0 rate would add a visible
+  // "Free shipping" line, so none is sent. Site copy keeps saying "Free shipping".
   const stripe = new Stripe(STRIPE_KEY);
 
   try {
@@ -81,7 +72,6 @@ export default async function handler(req, res) {
       line_items,
       shipping_address_collection: { allowed_countries: SHOP.shipCountries },
       phone_number_collection: { enabled: true },
-      ...(shipping_options ? { shipping_options } : {}),
       metadata: { cart, source: 'site' },
       // Stripe Tax is a paid add-on; leaving automatic_tax off until Drew decides to enable it.
       success_url: `${origin}/success?session_id={CHECKOUT_SESSION_ID}`,

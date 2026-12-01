@@ -70,10 +70,7 @@ async function updateMailchimpTags(email) {
           Authorization: mc.authHeader,
         },
         body: JSON.stringify({
-          tags: [
-            { name: 'preorder', status: 'inactive' },
-            { name: 'paid', status: 'active' },
-          ],
+          tags: [{ name: 'paid', status: 'active' }],
         }),
       }
     );

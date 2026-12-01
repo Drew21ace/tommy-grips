@@ -5,10 +5,9 @@ export const SHOP = {
   name: 'Tommy Grips',
   siteUrl: 'https://tommy-grips.vercel.app', // TODO(Drew): swap in the custom domain once it's live
   currency: 'usd',
-  freeShipping: true,
+  freeShipping: true, // shipping is built into the price; Checkout sends no shipping rate, so this only documents the fact
   shipCountries: ['US'],
-  shipNote: 'Ships within 2 weeks', // TODO(Drew): confirm this is still accurate once preorder stock ships
-  status: 'preorder', // TODO(Drew): flip to 'in_stock' when preorder period ends
+  status: 'in_stock', // confirmed by Drew Dec 1
   contactEmail: null, // TODO(Drew): what inbox should Contact messages go to?
   instagram: 'https://www.instagram.com/tommy.grips',
   maxQtyPerLine: 10,
@@ -97,7 +96,7 @@ export const PRODUCTS = [
         hex: '#d8f5c8',
         image: null, // TODO(Drew): no photo shot yet for glow
         imageSmall: null,
-        upchargeCents: 200,
+        upchargeCents: 200, // TODO(Drew): glow +$2 upcharge carried over from the old site, not yet confirmed
         available: true,
       },
       {

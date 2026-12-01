@@ -77,13 +77,14 @@ Stripe Tax is a paid add-on and is off in this setup. Turning it on is a decisio
 These are the `// TODO(Drew)` lines in `public/data/products.js`:
 
 - `siteUrl`: swap in the custom domain once it is live.
-- `shipNote`: confirm "Ships within 2 weeks" is still accurate once preorder stock ships.
-- `status`: flip from `'preorder'` to `'in_stock'` when the preorder period ends.
 - `contactEmail`: which inbox should the Contact page point to, if any.
 - Yellow and blue colors: no photo shot yet.
 - Glow in the dark: no photo shot yet.
 - Black: a photo exists but black is not in the current checkout color list, confirm if or when it should sell.
 - `specs`: material details, dimensions, and which bikes or handlebars this fits.
+- Glow in the dark +$2 upcharge: carried over from the old site, not yet confirmed.
+- Shipping carrier and delivery timeline (labels go through Pirate Ship).
+- Returns page text is a draft pending approval.
 
 ## Launch checklist
 
@@ -91,7 +92,6 @@ These are the `// TODO(Drew)` lines in `public/data/products.js`:
 - Update the `Sitemap:` line in `public/robots.txt` if the domain changes.
 - Replace every reference to `tommy-grips.vercel.app` with the live domain (this is all driven from `siteUrl`, so one change plus a rebuild covers it).
 - Complete the "Turning on payments" steps above.
-- Decide on the open questions for Drew above before taking them off preorder.
 
 ## Routing notes
 
