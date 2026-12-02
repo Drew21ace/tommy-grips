@@ -52,7 +52,7 @@ After a successful payment, Stripe redirects to `/success` and also calls `/api/
 
 ## Turning on payments
 
-Steps for Drew, in order:
+Steps for the store owner, in order:
 
 1. Create or sign in to a Stripe account and finish Stripe's account activation (business details, bank account).
 2. Start in test mode. In the Stripe Dashboard, copy the test secret key and set it as `STRIPE_SECRET_KEY` in Vercel, scoped to the Preview environment first.
@@ -84,7 +84,6 @@ These are the `// TODO(Drew)` lines in `public/data/products.js`:
 - `specs`: material details, dimensions, and which bikes or handlebars this fits.
 - Glow in the dark +$2 upcharge: carried over from the old site, not yet confirmed.
 - Shipping carrier and delivery timeline (labels go through Pirate Ship).
-- Returns page text is a draft pending approval.
 
 ## Launch checklist
 

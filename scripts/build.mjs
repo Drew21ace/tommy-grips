@@ -690,17 +690,13 @@ function shippingPage() {
 }
 
 function returnsPage() {
-  // DRAFT pending Drew's approval (Dec 1, 2026)
   const main = `
 <section class="page-simple">
   <div class="wrap">
     <h1>Returns and exchanges</h1>
-    <div class="ph">
-      <p>Draft policy, pending approval.</p>
-      <p>Unused grips in the original package can be returned within 30 days.</p>
-      <p>Exchanges are available for a different size or color.</p>
-      <p>Grips that have been used cannot be returned.</p>
-    </div>
+    <p>Unused grips in the original package can be returned within 30 days.</p>
+    <p>Exchanges are available for a different size or color.</p>
+    <p>Grips that have been used cannot be returned.</p>
     <p>Questions about an order? Message us on <a href="${escapeHtml(SHOP.instagram)}">Instagram</a>.</p>
   </div>
 </section>`;
